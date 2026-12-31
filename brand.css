@@ -1,0 +1,151 @@
+/* TYPEFIT16 — warm yellow identity; MBTI and Y2K remain the season concept. */
+:root {
+  --acid: #f5df32;
+  --adv-orange: #f5df32;
+  --adv-orange-bright: #eacb19;
+  --cyber-pink: #f5df32;
+  --cyber-cyan: #f6e97a;
+  --shadow-orange: 4px 4px 0 #f5df32;
+  --glow-orange: 0 0 25px #f5df3240;
+}
+.portfolio-preview { display:block; margin-bottom:28px; overflow:hidden; border:1px solid #ffffff30; }
+.portfolio-preview img { display:block; width:100%; height:auto; }
+.portfolio-intro { padding-top:70px; padding-bottom:90px; }
+.studio-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 205px;
+  background: none;
+  filter: none;
+  transform: none;
+}
+.studio-logo img { display: block; width: 100%; height: auto; }
+.outline-line { -webkit-text-stroke-color: var(--acid); text-shadow: 4px 3px 0 #f5df3212; }
+.paper-note { background: #f5df32; }
+.round-stamp, .scribble, .eyebrow { color: var(--acid); }
+.round-stamp { border-color: var(--acid); }
+.archive-file:nth-child(2) { background: #e7d897; }
+.archive-file:nth-child(3) { background: #f4e8b0; }
+.archive-file:nth-child(4) { background: #cec5a5; }
+.archive-file:nth-child(5) { background: #efe6cb; }
+.result-mbti-code, .result-mbti-title { color: #6b5700; }
+.result-img-box { border-color: #9c8111; }
+.mood-mapped-mbti { background: #f5df3208; }
+.contact-sticker:after { background: linear-gradient(45deg,#baaa2b 48%,#fff5ad 50%); }
+.footer-adv { background: var(--ink); color: var(--paper); border-top: 1px solid #f5df3250; }
+.footer-logo { display: block; width: min(520px, 100%); height: auto; }
+.footer-adv .footer-slogan, .footer-adv a { color: var(--acid); }
+.footer-adv .footer-copy { color: #bcbcb2; }
+@media (max-width: 900px) { .studio-logo { width: 175px; } }
+@media (max-width: 600px) { .studio-logo { width: 145px; } }
+@media (max-width: 360px) { .studio-logo { width: 126px; } }
+
+.section-container { position: relative; }
+.section-scroll-meter {
+  height: 2px;
+  width: 100%;
+  margin-bottom: 24px;
+  background: var(--acid);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.weekly-img-box, .lookbook-card { overflow: hidden; }
+.weekly-img { transition: none; }
+@media (prefers-reduced-motion: reduce) { .section-scroll-meter { display: none; } }
+
+/* Full-outfit photography: labels sit outside the image and hover never crops it. */
+.type-card-label { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; color: var(--acid); font: 28px/1 var(--font-display); }
+.type-color-dot { width: 15px; height: 15px; border: 1px solid #ffffff80; border-radius: 50%; }
+.type-card-media { height: auto; aspect-ratio: 2 / 3; background: #292a27; }
+.type-fashion-img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.type-card-adv:hover .type-fashion-img { transform: none; }
+.type-card-adv { transition: border-color .25s, box-shadow .25s; }
+.result-img { object-fit: contain; }
+.archive-fashion-img { object-fit: contain !important; }
+
+/* Dark glass type file, with a frame matching the full-body portrait. */
+.quiz-result-paper {
+  background: radial-gradient(ellipse at top left, #f5df3212, transparent 65%),
+    linear-gradient(145deg, #343630c9, #171916e6);
+  color: #f5f4ec;
+  border: 1px solid #ffffff26;
+  border-radius: 18px !important;
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  box-shadow: inset 0 1px 0 #ffffff18, 0 18px 48px #00000040;
+}
+.quiz-result-paper .paper-header {
+  color: #c6c8bd;
+  border-bottom: 1px solid #ffffff26;
+  letter-spacing: .06em;
+}
+.quiz-result-paper .result-mbti-code,
+.quiz-result-paper .result-mbti-title { color: var(--acid); }
+.quiz-result-paper .result-img-box {
+  width: min(100%, 280px);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  margin: 20px auto;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  background: #11140f80;
+  box-shadow: 0 8px 28px #00000030;
+}
+.quiz-result-paper .result-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.quiz-result-paper .result-text { color: #d8dace; line-height: 1.7; }
+
+/* Modal frames follow the source image instead of cropping garments. */
+.modal-fashion-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 32px);
+  margin-bottom: 32px;
+}
+.modal-portrait-frame {
+  width: min(100%, 280px);
+  aspect-ratio: 2 / 3;
+  justify-self: center;
+  border: 1px solid #f5df3280;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1c1e19;
+}
+.modal-product-frame {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #292824;
+  border: 1px solid #ffffff18;
+  margin-bottom: 12px;
+}
+.modal-portrait-frame img, .modal-product-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.archive-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+}
+.product-thumb img { object-fit: contain; }
+.product-card-adv:hover .product-thumb img { transform: none; }
+@media (max-width: 600px) {
+  .modal-fashion-layout { grid-template-columns: minmax(0, 1fr); }
+}
+.fashion-style-tabs{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+.fashion-style-tabs button{font:700 16px var(--font-y2k);padding:14px 24px;min-height:48px;border:1px solid #ffffff45;background:#171813;color:#fff;cursor:pointer;border-radius:0}
+.fashion-style-tabs button[aria-pressed=true]{background:var(--acid);color:#000;box-shadow:4px 4px 0 #fff;border-color:var(--acid)}
+.fashion-style-tabs button:focus-visible{outline:2px solid var(--acid);outline-offset:6px}
+.fashion-style-note{color:#b9bcb0;font-size:14px;line-height:1.7;margin:20px 0 28px}
+@media(max-width:1100px){.studio-nav .nav-edition{display:none}}
