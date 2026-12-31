@@ -376,6 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // 02. Quiz Toggle Trait Handler
 function toggleQuizTrait(index) {
+    window.labMetrics?.theme('type_toggle');
     quizTraits[index] = quizTraits[index] === 0 ? 1 : 0;
     
     const handle = document.getElementById(`handle-${index}`);
@@ -453,6 +454,7 @@ function setArchiveStyle(code, style) {
     document.querySelector(`#archive-modal-body .fashion-style-tabs button[aria-pressed="true"]`).focus();
 }
 function openTypeArchive(code) {
+    window.labMetrics?.theme('type_archive');
     const data = MBTI_MATRIX[code] || MBTI_MATRIX['INTJ'];
 
     document.getElementById('modal-mbti-code').innerText = `${data.code} — ${data.name} ARCHIVE`;
@@ -516,10 +518,11 @@ function initTypeMatchSelectors() {
 
     sel1.value = 'INTJ';
     sel2.value = 'ENFP';
-    calculateTypeMatch();
+    calculateTypeMatch(false);
 }
 
-function calculateTypeMatch() {
+function calculateTypeMatch(manual=true) {
+    if(manual) window.labMetrics?.theme('type_match');
     const code1 = document.getElementById('match-type-1').value;
     const code2 = document.getElementById('match-type-2').value;
     
