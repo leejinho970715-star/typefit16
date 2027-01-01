@@ -66,6 +66,20 @@ button[aria-pressed=true]{box-shadow:none}
 @container(max-width:500px){.origin a{width:100%}}
 </style><section aria-label="무신사 코디 추천"><header><strong>MBTI FIT / MUSINSA</strong><select aria-label="추천 테마">${themes.map(([key,title])=>'<option>'+key+' · '+title+'</option>').join('')}</select></header><div class="origin"><span>무신사 입점 브랜드 추천 · 외부 상품</span><a href="#shop">TYPEFIT16 자체 컬렉션 →</a></div><div aria-live="polite"><h2></h2><p></p></div><div class="tools"><div class="options" role="group" aria-label="스타일 기준">${['테마 중심','단정하게','활동적으로'].map(x=>'<button type="button">'+x+'</button>').join('')}</div><button class="remix" type="button">다른 코디</button></div><div class="grid" aria-live="polite"></div><div class="row"><small>상품 사진을 참고해 AI로 재현한 예시입니다. 추천 상품은 무신사에서 새 탭으로 열립니다. 실제 디자인과 재고는 상세 페이지에서 확인하세요.</small><a class="musinsa" href="https://www.musinsa.com/" target="_blank" rel="noopener noreferrer">무신사 바로가기 ↗</a></div></section>`
  const get=s=>root.querySelector(s)
+ const guide=document.createElement('details')
+ guide.innerHTML='<summary style="padding:14px 0;cursor:pointer;font-weight:bold">내 유형 찾기 · 네 가지 스타일</summary><p>옷의 실루엣과 색, 활용 방식으로 나눈 코디 테마입니다. 성격 유형과 상관없이 입고 싶은 분위기로 고르세요.</p>'
+ const groups=['NT · 선과 구조가 뚜렷한 모던 룩','NF · 색과 소재로 감정을 표현하는 룩','SJ · 일상에서 조합하기 쉬운 클래식 룩','SP · 활동성과 개성을 살린 스트리트 룩']
+ themes.forEach(([key,title,note],i)=>{
+  if(i%4===0){
+   const h=document.createElement('h3');h.textContent=groups[i/4];guide.append(h)
+  }
+  const choice=document.createElement('button')
+  choice.style.cssText='display:block;width:100%;white-space:normal;text-align:left;margin:10px 0;padding:12px;line-height:1.5;height:auto'
+  choice.textContent=key+' · '+title+' — '+note
+  choice.onclick=()=>{host.choose(key);guide.open=false;get('select').focus();get('select').scrollIntoView({block:'center'})}
+  guide.append(choice)
+ })
+ get('header').after(guide)
  const all=document.createElement('details')
  all.innerHTML='<summary style="cursor:pointer;padding:14px 0;font-weight:bold">전체 코디 보기 · 16가지 유형</summary>'
  get('.grid').after(all)
@@ -96,7 +110,7 @@ button[aria-pressed=true]{box-shadow:none}
  const position=(id%4)*100/3+'% '+Math.floor(id%16/4)*100/3+'%'
  return `<a href="https://www.musinsa.com/products/${sku}" target="_blank" rel="noopener noreferrer"><div class="photo"><i aria-hidden="true" style="background-image:url('${sheet}');background-position:${position}"></i><small>AI 재현 예시</small></div><div class="info"><small>${['TOP','BOTTOM','SHOES'][i]}  /  ${brand}</small><b>${name}</b><em>무신사에서 보기</em></div></a>`
  }).join('')
-  window.labMetrics?.watch(get('.grid'))
+  if(grid===get('.grid'))window.labMetrics?.watch(grid)
  }
  get('select').onchange=e=>{window.labMetrics?.theme('filter');theme=e.target.selectedIndex;variant=0;draw()}
  root.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{window.labMetrics?.theme('occasion');occasion=i;variant=0;draw()})
