@@ -66,14 +66,31 @@ button[aria-pressed=true]{box-shadow:none}
 @container(max-width:500px){.origin a{width:100%}}
 </style><section aria-label="무신사 코디 추천"><header><strong>MBTI FIT / MUSINSA</strong><select aria-label="추천 테마">${themes.map(([key,title])=>'<option>'+key+' · '+title+'</option>').join('')}</select></header><div class="origin"><span>무신사 입점 브랜드 추천 · 외부 상품</span><a href="#shop">TYPEFIT16 자체 컬렉션 →</a></div><div aria-live="polite"><h2></h2><p></p></div><div class="tools"><div class="options" role="group" aria-label="스타일 기준">${['테마 중심','단정하게','활동적으로'].map(x=>'<button type="button">'+x+'</button>').join('')}</div><button class="remix" type="button">다른 코디</button></div><div class="grid" aria-live="polite"></div><div class="row"><small>상품 사진을 참고해 AI로 재현한 예시입니다. 추천 상품은 무신사에서 새 탭으로 열립니다. 실제 디자인과 재고는 상세 페이지에서 확인하세요.</small><a class="musinsa" href="https://www.musinsa.com/" target="_blank" rel="noopener noreferrer">무신사 바로가기 ↗</a></div></section>`
  const get=s=>root.querySelector(s)
+ const all=document.createElement('details')
+ all.innerHTML='<summary style="cursor:pointer;padding:14px 0;font-weight:bold">전체 코디 보기 · 16가지 유형</summary>'
+ get('.grid').after(all)
+ all.ontoggle=()=>{
+  if(!all.open||all.children.length>1)return
+
+  themes.forEach(([key,title],index)=>{
+   const heading=document.createElement('h3')
+   heading.textContent=key+' · '+title
+   const grid=document.createElement('div');grid.className='grid'
+   all.append(heading,grid)
+   renderLook(grid,themes[index].slice(3),0,0)
+  })
+ }
  function draw(){
  const [key,title,note,...slots]=themes[theme]
  get('select').selectedIndex=theme
  get('h2').textContent=key+' · '+title
  get('p').textContent=note
  root.querySelectorAll('.tools button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===occasion)))
+ renderLook(get('.grid'),slots,occasion,variant)
+ }
+ function renderLook(grid,slots,occasion,variant){
  const selected=slots.map((slot,i)=>slot.split(' ').map((id,j)=>({id:+id,score:3-j+(occasion===+products[id][2]?4:0)})).sort((a,b)=>b.score-a.score)[variant].id)
- get('.grid').innerHTML=selected.map((id,i)=>{
+ grid.innerHTML=selected.map((id,i)=>{
  const [brand,name,,sku]=products[id]
  const sheet=basePath+'/edit-'+Math.floor(id/16)+'.webp'
  const position=(id%4)*100/3+'% '+Math.floor(id%16/4)*100/3+'%'
