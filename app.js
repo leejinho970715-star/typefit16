@@ -391,7 +391,7 @@ function toggleQuizTrait(index) {
     updateQuizResult();
 }
 
-function updateQuizResult() {
+function updateQuizResult() { selectedShopMbti = currentQuizMbti; if (document.getElementById('product-grid')) renderProducts(PRODUCTS_CATALOG);
     const data = MBTI_MATRIX[currentQuizMbti];
     if (!data) return;
 
