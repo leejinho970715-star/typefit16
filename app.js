@@ -340,7 +340,7 @@ const PRODUCTS_CATALOG = [
 ];
 
 // App State
-let currentQuizMbti = 'INFJ';
+let currentQuizMbti = 'INFJ'; let selectedShopMbti = 'INFJ'; let currentShopItems = null;
 let currentFashionStyle = 'women';
 function fashionFor(code) { return FASHION_STYLES[code][currentFashionStyle]; }
 let quizTraits = [1, 0, 0, 1];
@@ -610,19 +610,19 @@ function filterShopCategory(cat) {
 
 function filterShopByMbti(mbtiCode) {
     document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
-    const filtered = PRODUCTS_CATALOG.filter(p => p.mbtiMatch[mbtiCode] && p.mbtiMatch[mbtiCode] > 80);
+    selectedShopMbti = mbtiCode; const filtered = PRODUCTS_CATALOG;
     renderProducts(filtered);
 }
 
-function renderProducts(items) {
+function productMatchScore(p, mbtiCode) { if (p.mbtiMatch && p.mbtiMatch[mbtiCode]) return p.mbtiMatch[mbtiCode]; const entries = Object.entries(p.mbtiMatch || {}); if (!entries.length) return 80; const [bestCode, bestScore] = entries.sort((a, b) => b[1] - a[1])[0]; const diff = [...mbtiCode].filter((c, i) => c !== bestCode[i]).length; const seed = [...String(p.id)].reduce((s, c) => s + c.charCodeAt(0), 0); const jitter = ((seed + mbtiCode.charCodeAt(0) * 3 + mbtiCode.charCodeAt(3)) % 5) - 2; return Math.max(62, Math.min(97, bestScore - diff * 7 + jitter)); } function renderProducts(items) { currentShopItems = items;
     const grid = document.getElementById('product-grid');
     if (!grid) return;
 
-    grid.innerHTML = items.map(p => `
+    grid.innerHTML = [...items].sort((a, b) => productMatchScore(b, selectedShopMbti) - productMatchScore(a, selectedShopMbti)).map(p => `
         <div class="product-card-adv">
             <div class="product-thumb">
                 <img loading="lazy" decoding="async" src="${p.img}" class="product-img" alt="${p.name}">
-                <span class="mbti-match-tag">INTJ 98% MATCH</span>
+                <span class="mbti-match-tag">${selectedShopMbti} ${productMatchScore(p, selectedShopMbti)}% MATCH</span>
             </div>
             <div class="product-details">
                 <h4 class="product-name">${p.name}</h4>
